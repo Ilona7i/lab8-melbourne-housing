@@ -1,0 +1,693 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix mh: <http://example.org/melbourne-housing#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/melbourne-housing> a owl:Ontology ;
+    rdfs:label "Онтологія житлової нерухомості Мельбурна"@uk ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    owl:versionInfo "1.0.0" .
+
+mh:ApartmentBlock1to2 a owl:Class ;
+    rdfs:label "Квартира у 1–2-поверховому блоці"@uk ;
+    dcterms:source "S1" ;
+    rdfs:comment "Квартира у блоці на один або два поверхи; —"@uk ;
+    rdfs:subClassOf mh:Apartment ;
+    owl:disjointWith mh:ApartmentAttachedToHouse,
+        mh:ApartmentBlock3,
+        mh:ApartmentBlock4to8,
+        mh:ApartmentBlock9Plus .
+
+mh:ApartmentBuilding a owl:Class ;
+    rdfs:label "Блок квартир"@uk ;
+    rdfs:subClassOf mh:PhysicalEntity .
+
+mh:Bathroom a owl:Class ;
+    rdfs:label "Ванна кімната"@uk ;
+    dcterms:source "S2,S3" ;
+    rdfs:comment "Приміщення для гігієни; Bathroom — кількість; —"@uk ;
+    rdfs:subClassOf mh:Room .
+
+mh:BedroomExample a mh:Bedroom,
+        owl:NamedIndividual ;
+    rdfs:label "Навчальна спальня"@uk ;
+    mh:partOf mh:HouseExample .
+
+mh:Caravan a owl:Class ;
+    rdfs:label "Караван"@uk ;
+    dcterms:source "S1" ;
+    rdfs:comment "Житлова одиниця в каравані або житловому транспорті; —"@uk ;
+    rdfs:subClassOf mh:OtherPrivateDwelling ;
+    owl:disjointWith mh:CabinOrHouseboat,
+        mh:DwellingAttachedToNonResidential,
+        mh:ImprovisedDwelling .
+
+mh:Inspection a owl:Class ;
+    rdfs:label "Огляд об’єкта"@uk ;
+    dcterms:source "S4" ;
+    rdfs:comment "Перевірка характеристик і стану при відвідуванні; Поза автоматичним висновком"@uk .
+
+mh:ParkingSpace a owl:Class ;
+    rdfs:label "Паркомісце"@uk ;
+    dcterms:source "S3" ;
+    rdfs:comment "Місце для паркування; Car — кількість місць; Не кількість автомобілів родини"@uk ;
+    rdfs:subClassOf mh:PhysicalEntity .
+
+mh:PreferredCandidate a owl:Class ;
+    rdfs:label "Кандидат із паркомісцем"@uk ;
+    rdfs:subClassOf mh:Candidate ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( mh:Candidate [ a owl:Restriction ;
+                        owl:onProperty mh:parkingCount ;
+                        owl:someValuesFrom [ a rdfs:Datatype ;
+                                owl:onDatatype xsd:integer ;
+                                owl:withRestrictions ( [ xsd:minInclusive 1 ] ) ] ] ) ] .
+
+mh:ProfileLR7 a mh:SearchProfile,
+        owl:NamedIndividual ;
+    rdfs:label "Навчальний профіль ЛР7"@uk ;
+    mh:budgetLimitAUD 1000000 ;
+    mh:hasMandatoryCriterion mh:Criterion_Bedrooms,
+        mh:Criterion_Budget,
+        mh:Criterion_Distance,
+        mh:Criterion_Region,
+        mh:Criterion_Type ;
+    mh:hasPreferredCriterion mh:Criterion_Parking .
+
+mh:Record_0 a mh:Listing,
+        owl:NamedIndividual ;
+    rdfs:label "Record_0"@uk ;
+    mh:bathroomCount 1 ;
+    mh:bedroomCount 2 ;
+    mh:distanceKm 2.5 ;
+    mh:hasListingType mh:Code_h ;
+    mh:hasRegion mh:NorthernMetropolitan ;
+    mh:hasSuburb mh:Suburb_Abbotsford ;
+    mh:landAreaM2 126.0 ;
+    mh:parkingCount 1 ;
+    mh:roomCount 2 ;
+    mh:rowId 0 ;
+    mh:saleDate "2016-09-03T00:00:00"^^xsd:dateTime .
+
+mh:Record_1 a mh:Listing,
+        owl:NamedIndividual ;
+    rdfs:label "Record_1"@uk ;
+    mh:bathroomCount 1 ;
+    mh:bedroomCount 2 ;
+    mh:distanceKm 2.5 ;
+    mh:hasListingType mh:Code_h ;
+    mh:hasRegion mh:NorthernMetropolitan ;
+    mh:hasSuburb mh:Suburb_Abbotsford ;
+    mh:landAreaM2 202.0 ;
+    mh:parkingCount 1 ;
+    mh:priceAUD 1480000 ;
+    mh:roomCount 2 ;
+    mh:rowId 1 ;
+    mh:saleDate "2016-12-03T00:00:00"^^xsd:dateTime .
+
+mh:Record_10 a mh:Listing,
+        owl:NamedIndividual ;
+    rdfs:label "Record_10"@uk ;
+    mh:bathroomCount 1 ;
+    mh:bedroomCount 2 ;
+    mh:distanceKm 2.5 ;
+    mh:hasListingType mh:Code_h ;
+    mh:hasRegion mh:NorthernMetropolitan ;
+    mh:hasSuburb mh:Suburb_Abbotsford ;
+    mh:landAreaM2 181.0 ;
+    mh:parkingCount 0 ;
+    mh:priceAUD 941000 ;
+    mh:roomCount 2 ;
+    mh:rowId 10 ;
+    mh:saleDate "2016-05-07T00:00:00"^^xsd:dateTime .
+
+mh:Record_156 a mh:Listing,
+        owl:NamedIndividual ;
+    rdfs:label "Record_156"@uk ;
+    mh:bathroomCount 1 ;
+    mh:bedroomCount 2 ;
+    mh:distanceKm 3.3 ;
+    mh:hasListingType mh:Code_h ;
+    mh:hasRegion mh:SouthernMetropolitan ;
+    mh:hasSuburb mh:Suburb_Albert_Park ;
+    mh:landAreaM2 288.0 ;
+    mh:parkingCount 0 ;
+    mh:priceAUD 1000000 ;
+    mh:roomCount 2 ;
+    mh:rowId 156 ;
+    mh:saleDate "2016-11-12T00:00:00"^^xsd:dateTime .
+
+mh:Record_17 a mh:Listing,
+        owl:NamedIndividual ;
+    rdfs:label "Record_17"@uk ;
+    mh:bathroomCount 1 ;
+    mh:bedroomCount 1 ;
+    mh:distanceKm 2.5 ;
+    mh:hasListingType mh:Code_u ;
+    mh:hasRegion mh:NorthernMetropolitan ;
+    mh:hasSuburb mh:Suburb_Abbotsford ;
+    mh:landAreaM2 0.0 ;
+    mh:parkingCount 1 ;
+    mh:priceAUD 300000 ;
+    mh:roomCount 1 ;
+    mh:rowId 17 ;
+    mh:saleDate "2016-10-08T00:00:00"^^xsd:dateTime .
+
+mh:Record_23 a mh:Listing,
+        owl:NamedIndividual ;
+    rdfs:label "Record_23"@uk ;
+    mh:bathroomCount 2 ;
+    mh:bedroomCount 2 ;
+    mh:distanceKm 2.5 ;
+    mh:hasListingType mh:Code_u ;
+    mh:hasRegion mh:NorthernMetropolitan ;
+    mh:hasSuburb mh:Suburb_Abbotsford ;
+    mh:landAreaM2 0.0 ;
+    mh:parkingCount 1 ;
+    mh:priceAUD 700000 ;
+    mh:roomCount 2 ;
+    mh:rowId 23 ;
+    mh:saleDate "2016-11-12T00:00:00"^^xsd:dateTime .
+
+mh:Record_40 a mh:Listing,
+        owl:NamedIndividual ;
+    rdfs:label "Record_40"@uk ;
+    mh:bathroomCount 2 ;
+    mh:bedroomCount 3 ;
+    mh:distanceKm 2.5 ;
+    mh:hasListingType mh:Code_t ;
+    mh:hasRegion mh:NorthernMetropolitan ;
+    mh:hasSuburb mh:Suburb_Abbotsford ;
+    mh:landAreaM2 0.0 ;
+    mh:parkingCount 2 ;
+    mh:priceAUD 900000 ;
+    mh:roomCount 3 ;
+    mh:rowId 40 ;
+    mh:saleDate "2017-03-18T00:00:00"^^xsd:dateTime .
+
+mh:Record_5 a mh:Listing,
+        owl:NamedIndividual ;
+    rdfs:label "Record_5"@uk ;
+    mh:bathroomCount 2 ;
+    mh:bedroomCount 3 ;
+    mh:distanceKm 2.5 ;
+    mh:hasListingType mh:Code_h ;
+    mh:hasRegion mh:NorthernMetropolitan ;
+    mh:hasSuburb mh:Suburb_Abbotsford ;
+    mh:landAreaM2 94.0 ;
+    mh:parkingCount 1 ;
+    mh:priceAUD 850000 ;
+    mh:roomCount 3 ;
+    mh:rowId 5 ;
+    mh:saleDate "2017-03-04T00:00:00"^^xsd:dateTime .
+
+mh:Record_66 a mh:Listing,
+        owl:NamedIndividual ;
+    rdfs:label "Record_66"@uk ;
+    mh:bathroomCount 2 ;
+    mh:bedroomCount 3 ;
+    mh:buildingAreaM2 225.0 ;
+    mh:distanceKm 13.5 ;
+    mh:hasListingType mh:Code_t ;
+    mh:hasRegion mh:WesternMetropolitan ;
+    mh:hasSuburb mh:Suburb_Airport_West ;
+    mh:landAreaM2 303.0 ;
+    mh:parkingCount 1 ;
+    mh:priceAUD 840000 ;
+    mh:roomCount 3 ;
+    mh:rowId 66 ;
+    mh:saleDate "2016-09-03T00:00:00"^^xsd:dateTime .
+
+mh:Record_71 a mh:Listing,
+        owl:NamedIndividual ;
+    rdfs:label "Record_71"@uk ;
+    mh:bathroomCount 2 ;
+    mh:bedroomCount 3 ;
+    mh:buildingAreaM2 134.0 ;
+    mh:distanceKm 13.5 ;
+    mh:hasListingType mh:Code_t ;
+    mh:hasRegion mh:WesternMetropolitan ;
+    mh:hasSuburb mh:Suburb_Airport_West ;
+    mh:landAreaM2 239.0 ;
+    mh:parkingCount 2 ;
+    mh:priceAUD 700000 ;
+    mh:roomCount 3 ;
+    mh:rowId 71 ;
+    mh:saleDate "2017-03-04T00:00:00"^^xsd:dateTime .
+
+mh:SingleStoreyAttached a owl:Class ;
+    rdfs:label "Одноповерхове блоковане житло"@uk ;
+    dcterms:source "S1" ;
+    rdfs:comment "Блоковане житло з одним поверхом; —"@uk ;
+    rdfs:subClassOf mh:AttachedDwelling ;
+    owl:disjointWith mh:MultiStoreyAttached .
+
+mh:UnknownValue a owl:Class ;
+    rdfs:label "Невідоме значення"@uk ;
+    dcterms:source "S3,S1" ;
+    rdfs:comment "Відсутня характеристика, яку не можна вважати нулем; Не негативна відповідь"@uk .
+
+mh:bathroomCount a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "Кількість ванних кімнат"@uk ;
+    dcterms:source "S2,S3" ;
+    rdfs:comment "Приміщення для гігієни; Bathroom — кількість; —"@uk ;
+    rdfs:domain mh:Listing ;
+    rdfs:range xsd:integer .
+
+mh:budgetLimitAUD a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "Бюджетна межа"@uk ;
+    dcterms:source "S4,S5" ;
+    rdfs:comment "Задана користувачем максимальна ціна для порівняння; Не оцінка кредитоспроможності"@uk ;
+    rdfs:domain mh:SearchProfile ;
+    rdfs:range xsd:integer .
+
+mh:buildingAreaM2 a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "Площа будівлі, м²"@uk ;
+    dcterms:source "S3" ;
+    rdfs:comment "Розмір будівлі, BuildingArea; Не земельна площа"@uk ;
+    rdfs:domain mh:Listing ;
+    rdfs:range xsd:decimal .
+
+mh:code a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "Код"@uk ;
+    rdfs:domain mh:ListingType ;
+    rdfs:range xsd:string .
+
+mh:codeMeaning a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "Пояснення коду"@uk ;
+    rdfs:domain mh:ListingType ;
+    rdfs:range xsd:string .
+
+mh:exactABS a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "Точний код ABS"@uk ;
+    rdfs:domain mh:ListingType ;
+    rdfs:range xsd:boolean .
+
+mh:hasMandatoryCriterion a owl:ObjectProperty ;
+    rdfs:label "Має обов’язковий критерій"@uk ;
+    rdfs:domain mh:SearchProfile ;
+    rdfs:range mh:MandatoryCriterion .
+
+mh:hasPreferredCriterion a owl:ObjectProperty ;
+    rdfs:label "Має бажаний критерій"@uk ;
+    rdfs:domain mh:SearchProfile ;
+    rdfs:range mh:PreferredCriterion .
+
+mh:hasSuburb a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "Має передмістя"@uk ;
+    rdfs:domain mh:Listing ;
+    rdfs:range mh:Suburb .
+
+mh:landAreaM2 a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "Земельна площа, м²"@uk ;
+    dcterms:source "S3" ;
+    rdfs:comment "Розмір земельної ділянки, Landsize; Не площа будівлі"@uk ;
+    rdfs:domain mh:Listing ;
+    rdfs:range xsd:decimal .
+
+mh:roomCount a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "Кількість кімнат"@uk ;
+    dcterms:source "S2,S3" ;
+    rdfs:comment "Окремий простір у помешканні; у CSV Rooms — кількість; Не тільки спальня"@uk ;
+    rdfs:domain mh:Listing ;
+    rdfs:range xsd:integer .
+
+mh:rowId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "Індекс історичного запису"@uk ;
+    rdfs:domain mh:Listing ;
+    rdfs:range xsd:integer .
+
+mh:saleDate a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "Дата продажу"@uk ;
+    dcterms:source "S3" ;
+    rdfs:comment "Дата записаної операції, Date; —"@uk ;
+    rdfs:domain mh:Listing ;
+    rdfs:range xsd:dateTime .
+
+mh:ApartmentBlock3 a owl:Class ;
+    rdfs:label "Квартира у 3-поверховому блоці"@uk ;
+    dcterms:source "S1" ;
+    rdfs:comment "Квартира у блоці на три поверхи; —"@uk ;
+    rdfs:subClassOf mh:Apartment ;
+    owl:disjointWith mh:ApartmentAttachedToHouse,
+        mh:ApartmentBlock4to8,
+        mh:ApartmentBlock9Plus .
+
+mh:Bedroom a owl:Class ;
+    rdfs:label "Спальня"@uk ;
+    dcterms:source "S3,S4" ;
+    rdfs:comment "Кімната для сну; Bedroom2 — кількість спалень; Не підміняти полем Rooms"@uk ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom mh:PhysicalEntity ;
+            owl:onProperty mh:partOf ],
+        mh:Room .
+
+mh:CabinOrHouseboat a owl:Class ;
+    rdfs:label "Кабіна або плавучий будинок"@uk ;
+    dcterms:source "S1" ;
+    rdfs:comment "Одна група компактного чи плавучого житла; Група статистичної класифікації"@uk ;
+    rdfs:subClassOf mh:OtherPrivateDwelling ;
+    owl:disjointWith mh:DwellingAttachedToNonResidential,
+        mh:ImprovisedDwelling .
+
+mh:ComplexExample a mh:HousingComplex,
+        owl:NamedIndividual ;
+    rdfs:label "Навчальний житловий комплекс"@uk .
+
+mh:Criterion_Bedrooms a mh:MandatoryCriterion,
+        owl:NamedIndividual ;
+    rdfs:label "Bedrooms"@uk .
+
+mh:Criterion_Budget a mh:MandatoryCriterion,
+        owl:NamedIndividual ;
+    rdfs:label "Budget"@uk .
+
+mh:Criterion_Distance a mh:MandatoryCriterion,
+        owl:NamedIndividual ;
+    rdfs:label "Distance"@uk .
+
+mh:Criterion_Parking a mh:PreferredCriterion,
+        owl:NamedIndividual ;
+    rdfs:label "Parking"@uk .
+
+mh:Criterion_Region a mh:MandatoryCriterion,
+        owl:NamedIndividual ;
+    rdfs:label "Region"@uk .
+
+mh:Criterion_Type a mh:MandatoryCriterion,
+        owl:NamedIndividual ;
+    rdfs:label "Type"@uk .
+
+mh:DetachedHouse a owl:Class ;
+    rdfs:label "Окремий будинок"@uk ;
+    dcterms:source "S1" ;
+    rdfs:comment "Конструктивно незалежне житло; Не тотожний коду h"@uk ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty mh:hasPart ;
+            owl:someValuesFrom mh:Room ],
+        mh:PrivateDwelling ;
+    owl:disjointWith mh:Apartment,
+        mh:AttachedDwelling,
+        mh:OtherPrivateDwelling .
+
+mh:HouseExample a mh:DetachedHouse,
+        owl:NamedIndividual ;
+    rdfs:label "Навчальний приклад будинку"@uk ;
+    mh:partOf mh:ComplexExample .
+
+mh:HousingComplex a owl:Class ;
+    rdfs:label "Житловий комплекс"@uk ;
+    rdfs:subClassOf mh:PhysicalEntity .
+
+mh:MultiStoreyAttached a owl:Class ;
+    rdfs:label "Багатоповерхове блоковане житло"@uk ;
+    dcterms:source "S1" ;
+    rdfs:comment "Блоковане житло з двома або більше поверхами; —"@uk ;
+    rdfs:subClassOf mh:AttachedDwelling .
+
+mh:Suburb_Albert_Park a mh:Suburb,
+        owl:NamedIndividual ;
+    rdfs:label "Albert Park"@uk .
+
+mh:UnsuitableListing a owl:Class ;
+    rdfs:label "Запис, що не відповідає критеріям"@uk ;
+    rdfs:subClassOf mh:Listing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( mh:Listing [ a owl:Class ;
+                        owl:unionOf ( [ a owl:Restriction ;
+                                    owl:onProperty mh:priceAUD ;
+                                    owl:someValuesFrom [ a rdfs:Datatype ;
+                                            owl:onDatatype xsd:integer ;
+                                            owl:withRestrictions ( [ xsd:minExclusive 1000000 ] ) ] ] [ a owl:Restriction ;
+                                    owl:onProperty mh:bedroomCount ;
+                                    owl:someValuesFrom [ a rdfs:Datatype ;
+                                            owl:onDatatype xsd:integer ;
+                                            owl:withRestrictions ( [ xsd:maxExclusive 2 ] ) ] ] [ a owl:Restriction ;
+                                    owl:hasValue mh:Code_u ;
+                                    owl:onProperty mh:hasListingType ] [ a owl:Restriction ;
+                                    owl:hasValue mh:SouthernMetropolitan ;
+                                    owl:onProperty mh:hasRegion ] [ a owl:Restriction ;
+                                    owl:onProperty mh:distanceKm ;
+                                    owl:someValuesFrom [ a rdfs:Datatype ;
+                                            owl:onDatatype xsd:decimal ;
+                                            owl:withRestrictions ( [ xsd:minExclusive 15.0 ] ) ] ] ) ] ) ] .
+
+mh:hasPart a owl:ObjectProperty ;
+    rdfs:label "Має частину"@uk ;
+    rdfs:domain mh:PhysicalEntity ;
+    rdfs:range mh:PhysicalEntity ;
+    owl:inverseOf mh:partOf .
+
+mh:parkingCount a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "Кількість паркомісць"@uk ;
+    dcterms:source "S3" ;
+    rdfs:comment "Місце для паркування; Car — кількість місць; Не кількість автомобілів родини"@uk ;
+    rdfs:domain mh:Listing ;
+    rdfs:range xsd:integer .
+
+mh:ApartmentBlock4to8 a owl:Class ;
+    rdfs:label "Квартира у 4–8-поверховому блоці"@uk ;
+    dcterms:source "S1" ;
+    rdfs:comment "Квартира у блоці на чотири–вісім поверхів; —"@uk ;
+    rdfs:subClassOf mh:Apartment ;
+    owl:disjointWith mh:ApartmentAttachedToHouse,
+        mh:ApartmentBlock9Plus .
+
+mh:Candidate a owl:Class ;
+    rdfs:label "Перелік кандидатів (придатний запис)"@uk ;
+    dcterms:source "S4,S5" ;
+    rdfs:comment "Записи, що пройшли всі задані обов’язкові умови; Не порада купувати"@uk ;
+    rdfs:subClassOf mh:Listing ;
+    owl:disjointWith mh:UnsuitableListing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( mh:Listing [ a owl:Restriction ;
+                        owl:onProperty mh:priceAUD ;
+                        owl:someValuesFrom [ a rdfs:Datatype ;
+                                owl:onDatatype xsd:integer ;
+                                owl:withRestrictions ( [ xsd:maxInclusive 1000000 ] ) ] ] [ a owl:Restriction ;
+                        owl:onProperty mh:bedroomCount ;
+                        owl:someValuesFrom [ a rdfs:Datatype ;
+                                owl:onDatatype xsd:integer ;
+                                owl:withRestrictions ( [ xsd:minInclusive 2 ] ) ] ] [ a owl:Class ;
+                        owl:unionOf ( [ a owl:Restriction ;
+                                    owl:hasValue mh:Code_h ;
+                                    owl:onProperty mh:hasListingType ] [ a owl:Restriction ;
+                                    owl:hasValue mh:Code_t ;
+                                    owl:onProperty mh:hasListingType ] ) ] [ a owl:Class ;
+                        owl:unionOf ( [ a owl:Restriction ;
+                                    owl:hasValue mh:NorthernMetropolitan ;
+                                    owl:onProperty mh:hasRegion ] [ a owl:Restriction ;
+                                    owl:hasValue mh:WesternMetropolitan ;
+                                    owl:onProperty mh:hasRegion ] ) ] [ a owl:Restriction ;
+                        owl:onProperty mh:distanceKm ;
+                        owl:someValuesFrom [ a rdfs:Datatype ;
+                                owl:onDatatype xsd:decimal ;
+                                owl:withRestrictions ( [ xsd:maxInclusive 15.0 ] ) ] ] ) ] .
+
+mh:Criterion a owl:Class ;
+    rdfs:label "Критерій"@uk .
+
+mh:ImprovisedDwelling a owl:Class ;
+    rdfs:label "Імпровізоване житло"@uk ;
+    dcterms:source "S1" ;
+    rdfs:comment "Нестандартне місце проживання; —"@uk ;
+    rdfs:subClassOf mh:OtherPrivateDwelling ;
+    owl:disjointWith mh:DwellingAttachedToNonResidential .
+
+mh:Suburb_Airport_West a mh:Suburb,
+        owl:NamedIndividual ;
+    rdfs:label "Airport West"@uk .
+
+mh:bedroomCount a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "Кількість спалень"@uk ;
+    dcterms:source "S3,S4" ;
+    rdfs:comment "Кімната для сну; Bedroom2 — кількість спалень; Не підміняти полем Rooms"@uk ;
+    rdfs:domain mh:Listing ;
+    rdfs:range xsd:integer .
+
+mh:distanceKm a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "Відстань до CBD, км"@uk ;
+    dcterms:source "S3" ;
+    rdfs:comment "Distance, відстань від центрального ділового району, км; Не час поїздки"@uk ;
+    rdfs:domain mh:Listing ;
+    rdfs:range xsd:decimal .
+
+mh:partOf a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "Є частиною"@uk ;
+    rdfs:domain mh:PhysicalEntity ;
+    rdfs:range mh:PhysicalEntity .
+
+mh:priceAUD a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "Ціна продажу"@uk ;
+    dcterms:source "S3" ;
+    rdfs:comment "Записана історична ціна операції, Price, AUD; Не прогноз або актуальна ціна"@uk ;
+    rdfs:domain mh:Listing ;
+    rdfs:range xsd:integer .
+
+mh:ApartmentBlock9Plus a owl:Class ;
+    rdfs:label "Квартира у блоці від 9 поверхів"@uk ;
+    dcterms:source "S1" ;
+    rdfs:comment "Квартира у блоці на дев’ять і більше поверхів; —"@uk ;
+    rdfs:subClassOf mh:Apartment ;
+    owl:disjointWith mh:ApartmentAttachedToHouse .
+
+mh:AttachedDwelling a owl:Class ;
+    rdfs:label "Блоковане житло"@uk ;
+    dcterms:source "S1,S2" ;
+    rdfs:comment "Житло, конструктивно з’єднане з сусіднім; Не лише код t"@uk ;
+    rdfs:subClassOf mh:PrivateDwelling ;
+    owl:disjointWith mh:Apartment,
+        mh:OtherPrivateDwelling .
+
+mh:DwellingAttachedToNonResidential a owl:Class ;
+    rdfs:label "Житло при нежитловій будівлі"@uk ;
+    dcterms:source "S1" ;
+    rdfs:comment "Житло, пов’язане з магазином або офісом; —"@uk ;
+    rdfs:subClassOf mh:OtherPrivateDwelling .
+
+mh:PreferredCriterion a owl:Class ;
+    rdfs:label "Бажаний критерій"@uk ;
+    dcterms:source "S5" ;
+    rdfs:comment "Додаткова характеристика, що допомагає ранжувати; Не причина відсіву"@uk ;
+    rdfs:subClassOf mh:Criterion .
+
+mh:Room a owl:Class ;
+    rdfs:label "Кімната"@uk ;
+    dcterms:source "S2,S3" ;
+    rdfs:comment "Окремий простір у помешканні; у CSV Rooms — кількість; Не тільки спальня"@uk ;
+    rdfs:subClassOf mh:PhysicalEntity .
+
+mh:hasRegion a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "Має регіон"@uk ;
+    rdfs:domain mh:Listing ;
+    rdfs:range mh:Region .
+
+mh:ApartmentAttachedToHouse a owl:Class ;
+    rdfs:label "Квартира при будинку"@uk ;
+    dcterms:source "S1" ;
+    rdfs:comment "Квартира, приєднана до будинку; —"@uk ;
+    rdfs:subClassOf mh:Apartment .
+
+mh:PrivateDwelling a owl:Class ;
+    rdfs:label "Приватне житло"@uk ;
+    dcterms:source "S1,S2" ;
+    rdfs:comment "Самостійне помешкання для проживання; Статистична одиниця, не земельна власність"@uk ;
+    rdfs:subClassOf mh:PhysicalEntity .
+
+mh:Region a owl:Class ;
+    rdfs:label "Регіон"@uk ;
+    dcterms:source "S3" ;
+    rdfs:comment "Широка географічна зона, Regionname; Не конкретна адреса"@uk .
+
+mh:SearchProfile a owl:Class ;
+    rdfs:label "Профіль пошуку"@uk .
+
+mh:SouthernMetropolitan a mh:Region,
+        owl:NamedIndividual ;
+    rdfs:label "Southern Metropolitan"@uk .
+
+mh:Suburb a owl:Class ;
+    rdfs:label "Передмістя"@uk ;
+    dcterms:source "S3,S4" ;
+    rdfs:comment "Місцева зона, Suburb; Не Regionname"@uk .
+
+mh:WesternMetropolitan a mh:Region,
+        owl:NamedIndividual ;
+    rdfs:label "Western Metropolitan"@uk ;
+    owl:differentFrom mh:SouthernMetropolitan .
+
+mh:hasListingType a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "Має код типу"@uk ;
+    rdfs:domain mh:Listing ;
+    rdfs:range mh:ListingType .
+
+mh:Code_t a mh:ListingType,
+        owl:NamedIndividual ;
+    rdfs:label "Таунхаус"@uk ;
+    mh:code "t"^^xsd:string ;
+    mh:codeMeaning "Таунхаус"^^xsd:string ;
+    mh:exactABS false ;
+    dcterms:source "S1,S3" ;
+    rdfs:comment "Житло у групі будинків; у CSV окремий код t; Фізична форма потребує уточнення"@uk ;
+    owl:differentFrom mh:Code_u .
+
+mh:Code_u a mh:ListingType,
+        owl:NamedIndividual ;
+    rdfs:label "Квартира/юніт або дуплекс"@uk ;
+    mh:code "u"^^xsd:string ;
+    mh:codeMeaning "Квартира/юніт або дуплекс"^^xsd:string ;
+    mh:exactABS false .
+
+mh:Code_h a mh:ListingType,
+        owl:NamedIndividual ;
+    rdfs:label "Будинок та суміжні підтипи"@uk ;
+    mh:code "h"^^xsd:string ;
+    mh:codeMeaning "Будинок та суміжні підтипи"^^xsd:string ;
+    mh:exactABS false ;
+    owl:differentFrom mh:Code_t,
+        mh:Code_u .
+
+mh:MandatoryCriterion a owl:Class ;
+    rdfs:label "Обов’язковий критерій"@uk ;
+    dcterms:source "S5" ;
+    rdfs:comment "Вимога, невиконання якої виключає запис; —"@uk ;
+    rdfs:subClassOf mh:Criterion ;
+    owl:disjointWith mh:PreferredCriterion .
+
+mh:Apartment a owl:Class ;
+    rdfs:label "Квартира"@uk ;
+    dcterms:source "S1" ;
+    rdfs:comment "Окрема житлова одиниця у будівлі або при будинку; Код u ширший"@uk ;
+    rdfs:subClassOf mh:PrivateDwelling ;
+    owl:disjointWith mh:OtherPrivateDwelling .
+
+mh:ListingType a owl:Class ;
+    rdfs:label "Код типу запису"@uk ;
+    dcterms:source "S3" ;
+    rdfs:comment "Категорія Type у наборі даних; Не точний код STRD"@uk .
+
+mh:OtherPrivateDwelling a owl:Class ;
+    rdfs:label "Інше приватне житло"@uk ;
+    dcterms:source "S1" ;
+    rdfs:comment "Решта структурних категорій ABS у межах приватного житла; Не код невідомого типу"@uk ;
+    rdfs:subClassOf mh:PrivateDwelling .
+
+mh:Suburb_Abbotsford a mh:Suburb,
+        owl:NamedIndividual ;
+    rdfs:label "Abbotsford"@uk .
+
+mh:NorthernMetropolitan a mh:Region,
+        owl:NamedIndividual ;
+    rdfs:label "Northern Metropolitan"@uk ;
+    owl:differentFrom mh:SouthernMetropolitan,
+        mh:WesternMetropolitan .
+
+mh:PhysicalEntity a owl:Class ;
+    rdfs:label "Фізичний об’єкт"@uk .
+
+mh:Listing a owl:Class ;
+    rdfs:label "Історичний запис продажу"@uk ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty mh:hasListingType ] .
+
